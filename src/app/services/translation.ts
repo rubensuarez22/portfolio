@@ -35,6 +35,7 @@ export class TranslationService {
   constructor() {
     effect(() => {
       localStorage.setItem('language', this.currentLanguage());
+      document.documentElement.lang = this.currentLanguage();
     });
   }
 
