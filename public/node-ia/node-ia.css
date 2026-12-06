@@ -1,0 +1,123 @@
+/* Node IA: páginas estáticas, sin JavaScript. Colores del logo: azul #1a46ff, crema #fcf8f5, negro #050505. */
+:root {
+  --azul: #1a46ff;
+  --crema: #fcf8f5;
+  --negro: #050505;
+  --fondo: var(--crema);
+  --texto: #16161a;
+  --texto-suave: #55555f;
+  --linea: #e4dfda;
+  --tarjeta: #ffffff;
+  --enlace: var(--azul);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: var(--negro);
+    --texto: #f1ede9;
+    --texto-suave: #a9a6a2;
+    --linea: #26262b;
+    --tarjeta: #111114;
+    --enlace: #8ea2ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+a { color: var(--enlace); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid var(--enlace); outline-offset: 2px; border-radius: 4px; }
+
+.contenedor { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
+.contenedor-texto { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+
+.saltar {
+  position: absolute; left: -999px; top: 0.5rem;
+  background: var(--crema); color: var(--negro); padding: 0.5rem 0.9rem; border-radius: 6px; z-index: 10;
+}
+.saltar:focus { left: 0.5rem; }
+
+/* Cabecera azul con el símbolo */
+.cabecera { background: var(--azul); color: var(--crema); }
+.barra {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding-block: 1.1rem;
+}
+.marca {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  color: var(--crema); text-decoration: none; font-weight: 600; font-size: 1.2rem; letter-spacing: 0.01em;
+}
+.marca svg { width: 2rem; height: 2rem; fill: var(--crema); }
+.barra nav ul { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.barra nav a { color: var(--crema); text-decoration: none; font-size: 0.95rem; opacity: 0.9; }
+.barra nav a:hover { opacity: 1; text-decoration: underline; }
+.cabecera a:focus-visible { outline-color: var(--crema); }
+
+.portada { padding-block: 3.5rem 4.5rem; }
+.antetitulo { margin: 0 0 0.75rem; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.portada h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; font-weight: 650; max-width: 18ch; }
+.portada .entrada { margin: 1.25rem 0 2rem; font-size: 1.2rem; max-width: 40rem; opacity: 0.95; }
+.boton {
+  display: inline-block; background: var(--crema); color: var(--azul);
+  padding: 0.8rem 1.35rem; border-radius: 999px; font-weight: 600; text-decoration: none;
+}
+.boton:hover { background: #ffffff; }
+
+/* Secciones */
+main section { padding-block: 3rem; border-bottom: 1px solid var(--linea); }
+main section:last-of-type { border-bottom: 0; }
+h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.2; margin: 0 0 1rem; font-weight: 650; }
+h3 { font-size: 1.15rem; margin: 0 0 0.4rem; font-weight: 650; }
+p { margin: 0 0 1rem; }
+.suave { color: var(--texto-suave); }
+
+.tarjetas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 1.5rem; }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 14px; padding: 1.4rem; }
+.tarjeta p { margin: 0; }
+
+.reglas { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.75rem; }
+.reglas li { padding-left: 1.6rem; position: relative; }
+.reglas li::before {
+  content: ""; position: absolute; left: 0; top: 0.55em; width: 0.6rem; height: 0.6rem;
+  border-radius: 50%; background: var(--azul);
+}
+
+.dato { display: grid; gap: 0.25rem; margin-top: 1.25rem; }
+.dato dt { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-suave); }
+.dato dd { margin: 0 0 0.9rem; font-size: 1.15rem; }
+
+/* Aviso de privacidad */
+.legal { padding-block: 2.5rem 3rem; }
+.legal h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 0.5rem; }
+.legal h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; }
+.legal h3 { margin-top: 1.25rem; }
+.legal ul, .legal ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+.legal li { margin-bottom: 0.4rem; }
+.legal table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; font-size: 0.98rem; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--linea); }
+.legal th { font-weight: 650; }
+.indice { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px; padding: 1rem 1.3rem; margin: 1.5rem 0; }
+.indice ol { margin: 0.4rem 0 0; }
+
+/* Pie */
+.pie { border-top: 1px solid var(--linea); padding-block: 2rem; font-size: 0.95rem; color: var(--texto-suave); }
+.pie p { margin: 0 0 0.35rem; }
+
+@media (max-width: 40rem) {
+  .legal table, .legal thead, .legal tbody, .legal tr, .legal th, .legal td { display: block; }
+  .legal thead { position: absolute; left: -999px; }
+  .legal tr { border-bottom: 1px solid var(--linea); padding-block: 0.5rem; }
+  .legal td { border: 0; padding: 0.2rem 0; }
+  .legal td:first-child { font-weight: 650; }
+}
